@@ -1,0 +1,231 @@
+/*
+ * ========================================
+ * Figmaライクなデザインシステム (CSS変数)
+ * ========================================
+ */
+:root {
+    /* 色 (Colors) */
+    --color-primary: #10b981;       /* メインカラー (安心感のある緑) */
+    --color-primary-hover: #059669; /* メインカラー (ホバー時) */
+    --color-background: #f8f9fa;    /* ページ全体の背景色 */
+    --color-surface: #ffffff;       /* カードなどの表面色 */
+    --color-text-primary: #212529;  /* メインの文字色 */
+    --color-text-secondary: #6c757d;/* サブの文字色 (ラベルなど) */
+    --color-border: #dee2e6;        /* 境界線 */
+    
+    /* タイポグラフィ (Typography) */
+    --font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, 
+                          Helvetica, Arial, sans-serif, "Apple Color Emoji", 
+                          "Segoe UI Emoji", "Segoe UI Symbol";
+    --font-size-base: 16px;
+    --line-height-base: 1.6;
+
+    /* 形状 (Shape & Shadow) */
+    --border-radius-sm: 4px;
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+    /* スペース (Spacing) */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+}
+
+/*
+ * ========================================
+ * グローバルスタイル
+ * ========================================
+ */
+body {
+    margin: 0;
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-base);
+    color: var(--color-text-primary);
+    background-color: var(--color-background);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/*
+ * ========================================
+ * レイアウト
+ * ========================================
+ */
+.container {
+    max-width: 768px; /* コンテンツの最大幅 */
+    margin: var(--spacing-xl) auto; /* 上下に余白、左右中央寄せ */
+    padding: var(--spacing-xl);
+    background-color: var(--color-surface);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+/*
+ * ========================================
+ * タイポグラフィ
+ * ========================================
+ */
+h1 {
+    font-size: 2.25rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--color-text-primary);
+    margin-top: 0;
+    margin-bottom: var(--spacing-lg);
+}
+
+h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin-top: var(--spacing-xl);
+    margin-bottom: var(--spacing-md);
+    border-bottom: 2px solid var(--color-border);
+    padding-bottom: var(--spacing-sm);
+}
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--color-primary-hover);
+    text-decoration: underline;
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background-color: var(--color-border);
+    margin: var(--spacing-xl) 0;
+}
+
+/*
+ * ========================================
+ * フォーム
+ * ========================================
+ */
+form {
+    display: grid;
+    grid-template-columns: 1fr; /* 1列レイアウト */
+    gap: var(--spacing-md); /* フォーム要素間の隙間 */
+}
+
+/* レスポンシブ対応：画面幅が600px以上なら2列表示 */
+@media (min-width: 600px) {
+    form {
+        grid-template-columns: repeat(2, 1fr); /* 2列 */
+        gap: var(--spacing-lg);
+    }
+    
+    /* 2列表示の際、全幅を使いたい要素 */
+    .form-group-full {
+        grid-column: 1 / -1; /* 1列目から最後まで */
+    }
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    display: block;
+    margin-bottom: var(--spacing-sm);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+}
+
+input[type="date"],
+input[type="number"],
+input[type="text"],
+select {
+    width: 100%;
+    padding: 12px;
+    font-size: var(--font-size-base);
+    color: var(--color-text-primary);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-md);
+    box-sizing: border-box; /* パディングを幅に含める */
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* フォーカス時のスタイル */
+input[type="date"]:focus,
+input[type="number"]:focus,
+input[type="text"]:focus,
+select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25); /* 緑色に合わせたシャドウ */
+}
+
+button[type="submit"] {
+    display: inline-block;
+    width: 100%;
+    padding: 14px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-align: center;
+    color: #ffffff;
+    background-color: var(--color-primary);
+    border: none;
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+button[type="submit"]:hover {
+    background-color: var(--color-primary-hover);
+    transform: translateY(-2px); /* わずかに浮き上がる */
+}
+
+/*
+ * ========================================
+ * テーブル
+ * ========================================
+ */
+table {
+    width: 100%;
+    border-collapse: collapse; /* 境界線を重ねる */
+    margin-top: var(--spacing-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-md);
+    overflow: hidden; /* 角丸を適用するため */
+}
+
+thead th {
+    background-color: #f8f9fa; /* ヘッダーの背景 */
+    padding: var(--spacing-md);
+    text-align: left;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    border-bottom: 2px solid var(--color-border);
+}
+
+tbody td {
+    padding: var(--spacing-md);
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text-primary);
+}
+
+/* 最後の行の下線を削除 */
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ホバーエフェクト */
+tbody tr:hover {
+    background-color: rgba(0, 0, 0, 0.02);
+}

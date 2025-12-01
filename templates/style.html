@@ -1,0 +1,209 @@
+/* グローバル設定 */
+body {
+    font-family: 'Share Tech Mono', monospace; /* 未来的な等幅フォント */
+    background-color: #0d0d0d; /* 真っ黒に近い背景 */
+    color: #00ffff; /* シアンのネオンカラー */
+    margin: 0;
+    padding: 0;
+    line-height: 1.8;
+    overflow-x: hidden; /* 横スクロール禁止 */
+    position: relative;
+    text-shadow: 0 0 5px rgba(0, 255, 255, 0.7); /* ネオンの光る影 */
+}
+
+/* ネオンの背景エフェクト（実験的） */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 10% 20%, rgba(0,255,255,0.1) 0%, transparent 70%),
+        radial-gradient(circle at 90% 80%, rgba(255,0,255,0.1) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* メインコンテナ */
+.container {
+    max-width: 900px; /* 少し広めに */
+    margin: 60px auto; /* 上下左右に余白 */
+    background: rgba(10, 10, 10, 0.8); /* 半透明のダークな背景 */
+    border: 2px solid #00ffff; /* ネオンボーダー */
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.5), 0 0 60px rgba(255, 0, 255, 0.3); /* 多重ネオンシャドウ */
+    border-radius: 15px;
+    padding: 40px;
+    position: relative;
+    z-index: 1;
+    transform: perspective(1000px) rotateY(3deg) rotateX(1deg); /* わずかに傾けて奇抜に */
+    transition: transform 0.5s ease-in-out;
+}
+
+.container:hover {
+    transform: perspective(1000px) rotateY(-1deg) rotateX(0deg); /* ホバーで少し動きを */
+}
+
+/* タイトル */
+h1 {
+    color: #00ff00; /* ネオングリーン */
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 3em;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    text-shadow: 0 0 15px #00ff00, 0 0 25px rgba(0, 255, 0, 0.7);
+    border-bottom: 2px dashed #ff00ff; /* マゼンタの点線下線 */
+    padding-bottom: 15px;
+    transform: skewX(-5deg); /* 文字を少し傾ける */
+}
+
+h2 {
+    color: #ff00ff; /* マゼンタ */
+    margin-top: 50px;
+    margin-bottom: 30px;
+    border-left: 8px solid #00ffff;
+    padding-left: 20px;
+    font-size: 2em;
+    text-shadow: 0 0 10px rgba(255, 0, 255, 0.7);
+    transform: translateX(-10px); /* 少し左にずらす */
+}
+
+/* フォームのスタイル */
+form {
+    padding: 20px 0;
+    position: relative;
+    background: rgba(20, 20, 20, 0.7);
+    border-radius: 10px;
+    padding: 30px;
+    border: 1px dashed #00ff00;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: #00ffff; /* シアン */
+    text-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+    font-size: 1.1em;
+}
+
+input[type="date"],
+input[type="number"],
+input[type="text"],
+select {
+    width: calc(100% - 24px); /* パディング分を調整 */
+    padding: 12px;
+    margin-bottom: 20px;
+    background-color: #222222;
+    border: 1px solid #00ffff;
+    border-radius: 5px;
+    color: #00ff00; /* ネオングリーン */
+    font-size: 1.1em;
+    box-sizing: border-box;
+    box-shadow: 0 0 8px rgba(0, 255, 255, 0.3);
+    transition: all 0.3s ease;
+}
+
+input:focus, select:focus {
+    border-color: #ff00ff; /* フォーカスでマゼンタ */
+    outline: none;
+    box-shadow: 0 0 15px rgba(255, 0, 255, 0.7), 0 0 25px rgba(255, 0, 255, 0.5);
+    background-color: #333333;
+}
+
+/* ボタンのスタイル */
+button[type="submit"] {
+    display: block;
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(45deg, #00ffff, #ff00ff); /* グラデーションボタン */
+    color: #0d0d0d; /* ボタンの文字は背景色に */
+    border: none;
+    border-radius: 8px;
+    font-size: 1.4em;
+    cursor: pointer;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.8), 0 0 30px rgba(255, 0, 0, 0.5); /* 強いシャドウ */
+    transition: all 0.3s ease;
+    transform: translateY(0);
+}
+
+button[type="submit"]:hover {
+    background: linear-gradient(45deg, #ff00ff, #00ffff); /* ホバーでグラデーション反転 */
+    box-shadow: 0 0 20px rgba(255, 0, 255, 1), 0 0 40px rgba(0, 255, 255, 0.8);
+    transform: translateY(-3px); /* 少し浮き上がる */
+}
+
+/* テーブル（支出履歴）のスタイル */
+table {
+    width: 100%;
+    border-collapse: collapse; /* ボーダーをくっつける */
+    margin-top: 30px;
+    background: rgba(30, 30, 30, 0.7);
+    border-radius: 10px;
+    overflow: hidden; /* 角丸に対応 */
+    border: 1px solid #00ffff;
+}
+
+thead th {
+    background-color: #1a1a1a; /* ヘッダーの背景 */
+    color: #00ff00; /* ネオングリーン */
+    padding: 18px;
+    text-align: left;
+    border-bottom: 2px solid #ff00ff; /* マゼンタの下線 */
+    font-size: 1.2em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 0 0 8px rgba(0, 255, 0, 0.5);
+}
+
+tbody td {
+    background-color: rgba(25, 25, 25, 0.8);
+    color: #00ffff; /* シアン */
+    padding: 15px;
+    border-bottom: 1px dashed rgba(0, 255, 255, 0.3); /* 細い点線 */
+    transition: background-color 0.3s, color 0.3s;
+}
+
+tbody tr:hover td {
+    background-color: rgba(40, 40, 40, 0.9);
+    color: #ff00ff; /* ホバーでマゼンタに */
+    text-shadow: 0 0 5px rgba(255, 0, 255, 0.5);
+}
+
+/* 集計を見るリンク */
+a {
+    color: #ff00ff; /* マゼンタ */
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    margin-top: 25px;
+    padding: 10px 15px;
+    border: 1px solid #ff00ff;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    text-shadow: 0 0 5px rgba(255, 0, 255, 0.5);
+    letter-spacing: 1px;
+}
+
+a:hover {
+    color: #0d0d0d;
+    background-color: #ff00ff; /* ホバーでマゼンタ背景 */
+    box-shadow: 0 0 15px rgba(255, 0, 255, 1);
+}
+
+/* 区切り線 */
+hr {
+    border: 0;
+    height: 2px;
+    background: linear-gradient(to right, #00ffff, transparent, #ff00ff); /* グラデーション区切り線 */
+    margin: 50px 0;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.5), 0 0 10px rgba(255, 0, 255, 0.5);
+}
+
+/* Google Fontsの読み込み（HTMLの<head>に入れる） */
+/* @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap'); */
